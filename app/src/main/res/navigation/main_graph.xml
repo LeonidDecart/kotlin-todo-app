@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/main_graph"
+    app:startDestination="@id/taskListFragment">
+
+    <fragment
+        android:id="@+id/taskListFragment"
+        android:name="com.example.todoapp.presenter.list.TaskListFragment"
+        android:label="Задачи">
+        <action
+            android:id="@+id/action_taskListFragment_to_createTaskFragment"
+            app:destination="@id/createTaskFragment" />
+        <action
+            android:id="@+id/action_taskListFragment_to_editTaskFragment"
+            app:destination="@id/editTaskFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/createTaskFragment"
+        android:name="com.example.todoapp.presenter.create.CreateTaskFragment"
+        android:label="Создать задачу" />
+
+    <fragment
+        android:id="@+id/editTaskFragment"
+        android:name="com.example.todoapp.presenter.edit.EditTaskFragment"
+        android:label="Редактировать задачу">
+        <argument
+            android:name="taskId"
+            app:argType="integer" />
+    </fragment>
+
+</navigation>
